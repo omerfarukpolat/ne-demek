@@ -531,8 +531,10 @@ final class PopoverController {
 // MARK: - Uygulama
 
 final class AppDelegate: NSObject, NSApplicationDelegate {
-    private var explainer: Explainer!
-    private var popover: PopoverController!
+    // Hemen oluşturulur: uygulama kapalıyken kısayola basılırsa macOS onu açar ve servis isteği
+    // applicationDidFinishLaunching'den önce gelebilir.
+    private let explainer = Explainer()
+    private let popover = PopoverController()
     private var requestID = 0
 
     func applicationWillFinishLaunching(_ notification: Notification) {
@@ -540,8 +542,6 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     }
 
     func applicationDidFinishLaunching(_ notification: Notification) {
-        explainer = Explainer()
-        popover = PopoverController()
         NSUpdateDynamicServices()
         let args = CommandLine.arguments
         if let i = args.firstIndex(of: "--lookup"), i + 1 < args.count { present(args[i + 1]) }
